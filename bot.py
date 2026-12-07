@@ -4,7 +4,7 @@ import os
 import json
 from datetime import datetime, timedelta
 import threading
-import discord
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from discord.ext import commands
 
 
