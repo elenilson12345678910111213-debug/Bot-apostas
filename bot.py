@@ -2,7 +2,22 @@ import discord
 from discord.ext import commands
 import random
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot online!")
+    def log_message(self, *a):
+        pass
+
+def manter_vivo():
+    porta = int(os.environ.get("PORT", 10000))
+    HTTPServer(("0.0.0.0", porta), H).serve_forever()
+
+threading.Thread(target=manter_vivo, daemon=True).start()
 
 carteira = {}
 ultimo_daily = {}
